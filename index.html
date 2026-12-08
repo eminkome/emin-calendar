@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emin Advent Calendar</title>
+    <title>Motion Advent Calendar 2026</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="main-container">
         <header>
-            <h1>🎄 <span class="gradient-text">Advent Calendar 2025</span> 🎄</h1>
+            <h1>🎄 <span class="gradient-text">Advent Calendar 2026</span> 🎄</h1>
             <p id="current-date"></p>
         </header>
 
         <div id="calendar-grid" class="grid-container">
-            </div>
+            <!-- Grid items will be injected by JavaScript -->
+        </div>
 
         <div class="footer-actions">
             <button onclick="resetCalendar()" id="reset-btn">🔄 Takvimi Sıfırla</button>
@@ -23,10 +24,11 @@
 
         <footer class="signature">
             <p>Designed & Developed by <a href="https://github.com/eminkome" target="_blank" class="my-name">Emin Köme</a></p>
-            <p class="copyright">© 2025 All Rights Reserved</p>
+            <p class="copyright">© 2026 All Rights Reserved</p>
         </footer>
     </div>
 
+    <!-- Modal Structure -->
     <div id="modal-overlay" class="overlay hidden">
         <div class="modal-content">
             <button id="close-btn" class="close-btn">X</button>
@@ -39,5 +41,4 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="script.js"></script>
 </body>
-
 </html>
