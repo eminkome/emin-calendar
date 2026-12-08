@@ -1,5 +1,5 @@
 const totalDays = 24;
-const currentDay = new Date().getDate(); 
+const currentDay = new Date().getDate();
 const STORAGE_KEY = 'openedBoxes2026';
 
 const grid = document.getElementById('calendar-grid');
@@ -10,7 +10,7 @@ const animWrapper = document.getElementById('css-anim-wrapper');
 function initCalendar() {
     const dateEl = document.getElementById('current-date');
     if (dateEl) dateEl.innerText = `Bugün: ${new Date().toLocaleDateString('tr-TR')}`;
-    
+
     createSnowflakes();
 
     const openedBoxes = getOpenedBoxes();
@@ -22,18 +22,18 @@ function initCalendar() {
 function createSnowflakes() {
     const snowflakeCount = 50;
     const body = document.body;
-    
+
     for (let i = 0; i < snowflakeCount; i++) {
         const snow = document.createElement('div');
         snow.innerHTML = '❄';
         snow.classList.add('snowflake');
-        
+
         snow.style.left = Math.random() * 100 + 'vw';
-        snow.style.animationDuration = Math.random() * 3 + 5 + 's'; 
-        snow.style.animationDelay = Math.random() * 5 + 's'; 
+        snow.style.animationDuration = Math.random() * 3 + 5 + 's';
+        snow.style.animationDelay = Math.random() * 5 + 's';
         snow.style.opacity = Math.random() * 0.5 + 0.3;
         snow.style.fontSize = Math.random() * 10 + 10 + 'px';
-        
+
         body.appendChild(snow);
     }
 }
@@ -54,7 +54,7 @@ function saveOpenedBox(dayNum) {
 function createBox(dayNum, isOpened) {
     const box = document.createElement('div');
     box.classList.add('box');
-    
+
     if (dayNum === currentDay) {
         box.classList.add('current-day');
     }
@@ -62,7 +62,7 @@ function createBox(dayNum, isOpened) {
     if (isOpened) {
         box.classList.add('opened');
         box.innerHTML = `✅ <br><span style="font-size:14px">${dayNum}</span>`;
-        box.onclick = () => openModal(dayNum, true); 
+        box.onclick = () => openModal(dayNum, true);
     } else if (dayNum > currentDay) {
         box.classList.add('locked');
         box.innerHTML = `🔒 <br><span style="font-size:14px">${dayNum}</span>`;
@@ -81,41 +81,39 @@ function createBox(dayNum, isOpened) {
 
 async function openModal(dayNum, alreadyOpened) {
     modal.classList.remove('hidden');
-    
+
     document.getElementById('modal-title').innerText = `${dayNum} Aralık`;
     const descArea = document.getElementById('modal-desc');
-    descArea.innerText = "Lavix düşünüyor...";
-    
+    descArea.innerText = "Sürpriz açılıyor...";
+
     animWrapper.innerHTML = '';
-    animWrapper.className = ''; 
+    animWrapper.className = '';
 
-    try {
-        confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, zIndex: 9999 });
-    } catch (e) {}
-
-    if (alreadyOpened) {
-        descArea.innerText = "Bu kutuyu zaten açtın! İşte ödülün:";
-        playCssAnim("✅", "party-pop"); 
-        return;
+    if (!alreadyOpened) {
+        try {
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, zIndex: 9999 });
+        } catch (e) {}
     }
 
     try {
         const response = await fetch(`/reward/${dayNum}`);
         if (!response.ok) throw new Error("API Hatası");
-        
+
         const data = await response.json();
-        
+
         descArea.innerText = data.content;
         playCssAnim(data.icon, data.effect);
 
-        saveOpenedBox(dayNum);
-        
-        const boxElement = grid.children[dayNum - 1];
-        if (boxElement) {
-            boxElement.classList.remove('unlocked');
-            boxElement.classList.add('opened');
-            boxElement.innerHTML = `✅ <br><span style="font-size:14px">${dayNum}</span>`;
-            boxElement.onclick = () => openModal(dayNum, true);
+        if (!alreadyOpened) {
+            saveOpenedBox(dayNum);
+
+            const boxElement = grid.children[dayNum - 1];
+            if (boxElement) {
+                boxElement.classList.remove('unlocked');
+                boxElement.classList.add('opened');
+                boxElement.innerHTML = `✅ <br><span style="font-size:14px">${dayNum}</span>`;
+                boxElement.onclick = () => openModal(dayNum, true);
+            }
         }
     } catch (error) {
         console.error(error);
