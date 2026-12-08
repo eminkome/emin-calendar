@@ -1,5 +1,6 @@
 const totalDays = 24;
 const currentDay = new Date().getDate(); 
+const STORAGE_KEY = 'openedBoxes2026';
 
 const grid = document.getElementById('calendar-grid');
 const modal = document.getElementById('modal-overlay');
@@ -8,7 +9,7 @@ const animWrapper = document.getElementById('css-anim-wrapper');
 
 function initCalendar() {
     const dateEl = document.getElementById('current-date');
-    if(dateEl) dateEl.innerText = `Bugün: ${new Date().toLocaleDateString('tr-TR')}`;
+    if (dateEl) dateEl.innerText = `Bugün: ${new Date().toLocaleDateString('tr-TR')}`;
     
     createSnowflakes();
 
@@ -38,7 +39,7 @@ function createSnowflakes() {
 }
 
 function getOpenedBoxes() {
-    const stored = localStorage.getItem('openedBoxes');
+    const stored = localStorage.getItem(STORAGE_KEY);
     return stored ? JSON.parse(stored) : [];
 }
 
@@ -46,7 +47,7 @@ function saveOpenedBox(dayNum) {
     const opened = getOpenedBoxes();
     if (!opened.includes(dayNum)) {
         opened.push(dayNum);
-        localStorage.setItem('openedBoxes', JSON.stringify(opened));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
     }
 }
 
@@ -83,7 +84,7 @@ async function openModal(dayNum, alreadyOpened) {
     
     document.getElementById('modal-title').innerText = `${dayNum} Aralık`;
     const descArea = document.getElementById('modal-desc');
-    descArea.innerText = "Hediye oluşturuluyor...";
+    descArea.innerText = "Lavix düşünüyor...";
     
     animWrapper.innerHTML = '';
     animWrapper.className = ''; 
@@ -99,7 +100,6 @@ async function openModal(dayNum, alreadyOpened) {
     }
 
     try {
-        // NOT: Canlıya alırken buradaki localhost adresi değişecek.
         const response = await fetch(`/reward/${dayNum}`);
         if (!response.ok) throw new Error("API Hatası");
         
@@ -133,11 +133,10 @@ closeBtn.onclick = () => {
 };
 
 function resetCalendar() {
-    if(confirm("Tüm ilerlemeniz silinecek. Emin misiniz?")) {
-        localStorage.clear();
+    if (confirm("Tüm ilerlemeniz silinecek. Emin misiniz?")) {
+        localStorage.removeItem(STORAGE_KEY);
         location.reload();
     }
 }
-
 
 initCalendar();
