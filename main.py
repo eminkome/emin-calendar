@@ -12,35 +12,35 @@ app.add_middleware(
 )
 
 REWARDS = {
-    1: {"content": "Aralık ayına hoş geldin Damla! Bu takvimi sırf her gün yüzünde ufak bir tebessüm olsun diye hazırladım. İlk günün sürprizi: İyi ki varsın.", "icon": "❤️", "effect": "heart-beat"},
-    2: {"content": "Bugün hava ne kadar soğuk olursa olsun, aklıma geldiğinde içim ısınıyor. Kendine çok iyi bak bugün.", "icon": "🔥", "effect": "fire-flicker"},
-    3: {"content": "Bazen tek bir mesajın bile bütün günümün modunu değiştirmeye yetiyor. Haberın olsun istedim.", "icon": "✨", "effect": "star-spin"},
-    4: {"content": "Bugün kendine sıcak bir kahve (ya da çay) ısmarla, benden olsun. Bir dahaki sefere karşılıklı içeriz.", "icon": "☕", "effect": "steam-rise"},
-    5: {"content": "Seninle konuşurken zamanın nasıl geçtiğini gerçekten anlamıyorum. En sevdiğim zaman kaybı sensin.", "icon": "🚀", "effect": "rocket-fly"},
-    6: {"content": "Gülüşün gerçekten çok güzel Damla. Bugün ne olursa olsun o gülüşü solduracak hiçbir şeye izin verme.", "icon": "💛", "effect": "heart-beat"},
-    7: {"content": "Haftanın yorgunluğu üstündeyse derin bir nefes al. Her şeyin üstesinden gelecek kadar güçlüsün, ben sana hep güveniyorum.", "icon": "💡", "effect": "idea-flash"},
-    8: {"content": "Bugünün hatırlatması: Dünyada milyarlarca insan var ama benim en çok merak ettiğim 'bugün günün nasıl geçti?' cevabı hep seninki.", "icon": "💬", "effect": "typing-bounce"},
-    9: {"content": "Küçük bir itiraf: Bazen hiçbir şey yapmazken bile aklıma gelip duruyorsun, fena halde alıştım sana.", "icon": "❤️", "effect": "heart-beat"},
-    10: {"content": "Yılın son ayındayız ama benim için bu yılın en güzel detaylarından biri kesinlikle seninle olan anlarımız.", "icon": "🎉", "effect": "party-pop"},
-    11: {"content": "Yıldızlara bakmayı sever misin bilmem ama benim gözümde ortamın bütün ışığını sen topluyorsun.", "icon": "⭐", "effect": "star-spin"},
-    12: {"content": "Takvimin yarısına geldik bile! Umarım buraya kadar her kutuda biraz olsun mutlu olmuşsundur Damla.", "icon": "🎊", "effect": "party-pop"},
-    13: {"content": "Bugün biraz şımarma hakkın var. Canın ne istiyorsa onu yap, ben her türlü arkandayım.", "icon": "🔥", "effect": "fire-flicker"},
-    14: {"content": "Seninle ilgili en sevdiğim şeylerden biri de bu kadar doğal ve samimi olman. Yanında kendim gibi olabilmek çok güzel.", "icon": "❤️", "effect": "heart-beat"},
-    15: {"content": "Eğer bugün canını sıkan bir şey olduysa hemen bana yaz, beraber dağıtırız. Biliyorsun, buradayım.", "icon": "💬", "effect": "typing-bounce"},
-    16: {"content": "Kış mevsimini sevmek için bir sürü sebep var ama en güzeli seninle geçecek olması.", "icon": "☕", "effect": "steam-rise"},
-    17: {"content": "Bazen kelimeler yetmiyor ama kısaca özetlemek gerekirse: Hayatıma çok güzel bir renk kattın Damla.", "icon": "✨", "effect": "star-spin"},
-    18: {"content": "Bugün aynaya bakıp kendine bir iltifat et. Etmezsen ben ederim, çünkü fazlasıyla hak ediyorsun.", "icon": "💡", "effect": "idea-flash"},
-    19: {"content": "Seninle yapacağımız daha çok plan, gideceğimiz çok yer var. Hepsi için şimdiden heyecanlıyım.", "icon": "🚀", "effect": "rocket-fly"},
-    20: {"content": "Sadece şunu bilmeni istedim; ne zaman ihtiyacın olursa, saat kaç olursa olsun bir telefon uzağındayım.", "icon": "❤️", "effect": "heart-beat"},
-    21: {"content": "En uzun geceye geldik. Gece ne kadar uzun olursa olsun, aklımda hep senin sıcaklığın var.", "icon": "🔥", "effect": "fire-flicker"},
-    22: {"content": "Yeni yıla çok az kaldı. Dilek listemin en başında senin hep mutlu ve huzurlu olman var.", "icon": "⭐", "effect": "star-spin"},
-    23: {"content": "Yarın son kutu! Bu küçük takvim biter ama sana olan hislerim ve ilgim hiç bitmeyecek, emin olabilirsin.", "icon": "🎉", "effect": "party-pop"},
-    24: {"content": "Son kutuya geldik Damla! 24 gün boyunca her kutuda benden bir parça vardı. Yeni yılda da her günümde senin olman dileğiyle... İyi ki hayatımdasın, seni çok seviyorum. ❤️", "icon": "❤️", "effect": "heart-beat"},
+    1: {"content": "Aralık ayına hoş geldin! Bu ayın kuralı basit: Ertelediğin her şeyi 'Ocak'ta hallederim' demeden önce bir kez daha düşün.", "icon": "🚀", "effect": "rocket-fly"},
+    2: {"content": "Kahve içmeden uyanamıyorsan sorun sende değil, yerçekiminde. Bir fincan al, bugün harika işler çıkaracaksın.", "icon": "☕", "effect": "steam-rise"},
+    3: {"content": "Hatırlatma: En karmaşık problemler bile küçük adımlarla çözülür. Tabii önce telefonunu elinden bırakabilirsen.", "icon": "💡", "effect": "idea-flash"},
+    4: {"content": "Bugün kendine 'ben bu işi hallederim' de. Beynin buna inanmaya başladığında gerçekten hallediyorsun, bilimsel olarak (neredeyse) kanıtlandı.", "icon": "🔥", "effect": "fire-flicker"},
+    5: {"content": "Eğer bugün her şey ters gidiyorsa, bil ki evren seni karakter gelişimi bölümüne almıştır. Pes etmek yok!", "icon": "⭐", "effect": "star-spin"},
+    6: {"content": "Küçük bir mola vermek tembellik değildir, şarj olmaktır. Ama o molayı 4 saatlik reels maratonuna çevirme lütfen.", "icon": "💬", "effect": "typing-bounce"},
+    7: {"content": "Haftanın yorgunluğu üstündeyse derin bir nefes al. Şimdiye kadar zorlandığın her günü atlattın, bugünü de tereyağından kıl çeker gibi geçersin.", "icon": "❤️", "effect": "heart-beat"},
+    8: {"content": "Mükemmel olmayı bekleme, başlamak zaten işin yarısı. Diğer yarısı da 'bir şekilde halledeceğiz' özgüveni.", "icon": "🚀", "effect": "rocket-fly"},
+    9: {"content": "Bugün modun düşükse sevdiğin bir şarkıyı aç. Bilimsel araştırmalar gösteriyor ki iyi bir şarkı + kahve = yenilmezlik.", "icon": "🎉", "effect": "party-pop"},
+    10: {"content": "Kış geldi, hava soğuk ama senin enerjin ortamı ısıtmaya yeter. Yataktan çıkmayı başardıysan bugünün ilk zaferini aldın sayılır.", "icon": "🔥", "effect": "fire-flicker"},
+    11: {"content": "Bazen en iyi fikirler duşta ya da tam uyuyacakken gelir. Bugün o fikirlerden biri kapını çalacak, hazır ol!", "icon": "💡", "effect": "idea-flash"},
+    12: {"content": "Takvimin yarısına geldik bile! Yılın son düzlüğünde tempoyu bozma, bitiş çizgisi göründü.", "icon": "🎊", "effect": "party-pop"},
+    13: {"content": "Bugün biraz şımarma hakkın var. Kendine küçük bir ödül ver, hak ettin. (Bütçeyi patlatmadan tabii.)", "icon": "☕", "effect": "steam-rise"},
+    14: {"content": "Başkalarının hızıyla kendi yolunu kıyaslama. Kaplumbağa da yarışı kazanmıştı, üstelik hiç stres yapmadan.", "icon": "⭐", "effect": "star-spin"},
+    15: {"content": "Bugün birine sebepsiz yere güzel bir şey söyle. Hem onun günü güzelleşsin hem de karma puanın artsın.", "icon": "❤️", "effect": "heart-beat"},
+    16: {"content": "Hata yapmaktan korkma; hata yapmayan tek kişi hiçbir şey denemeyen kişidir. Dene, boz, düzelt, devam et!", "icon": "🚀", "effect": "rocket-fly"},
+    17: {"content": "Üşengeçlik canavarı bugün kapını çalarsa 'evde yokum' de. Sadece 10 dakika odaklan, gerisi zaten akıp gelecek.", "icon": "🔥", "effect": "fire-flicker"},
+    18: {"content": "Aynaya bak ve gülümse. Evet biraz klişe ama cidden işe yarıyor, bedava dopamin sonuçta.", "icon": "✨", "effect": "star-spin"},
+    19: {"content": "Planların her zaman tıkır tıkır işlemeyebilir. B planı, C planı boşuna icat edilmedi; esnek ol, yoluna devam et.", "icon": "💡", "effect": "idea-flash"},
+    20: {"content": "Bugün su içmeyi unutma! Kaktüs değilsin, arada bir kendini sulaman lazım.", "icon": "💬", "effect": "typing-bounce"},
+    21: {"content": "En uzun geceye geldik. Gece ne kadar uzun olursa olsun sabah yine gelecek, o yüzden dertleri büyütmeye gerek yok.", "icon": "🔥", "effect": "fire-flicker"},
+    22: {"content": "Yeni yıla sayılı günler kaldı. 'Yeni yıl, yeni ben' demeden önce eski senin de ne kadar yol katettiğini takdir et.", "icon": "⭐", "effect": "star-spin"},
+    23: {"content": "Yarın son kutu! Bu yıl öğrendiğin her şey gelecek yılın süper gücü olacak. Hazırlan!", "icon": "🎉", "effect": "party-pop"},
+    24: {"content": "Son kutuya ulaştın! 24 gün boyunca buradaydın, emeğine ve enerjine sağlık. Yeni yıl sana bol kahkaha, sıfır stres ve harika sürprizler getirsin! 🎄", "icon": "🎉", "effect": "party-pop"},
 }
 
 @app.get("/reward/{day}")
 async def get_reward(day: int):
     return REWARDS.get(
         day,
-        {"content": "Senin için her gün ayrı özel Damla.", "icon": "❤️", "effect": "heart-beat"}
+        {"content": "Takvimde böyle bir gün yok ama senin enerjin sınır tanımıyor, harikasın!", "icon": "✨", "effect": "star-spin"}
     )
